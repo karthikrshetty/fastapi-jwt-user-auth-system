@@ -1,0 +1,81 @@
+========================
+REGISTER ADMIN
+========================
+curl -X POST http://localhost:8000/auth/register \
+-H "Content-Type: application/json" \
+-d '{
+  "email": "admin@example.com",
+  "username": "admin1",
+  "password": "password123",
+  "role": "admin"
+}'
+
+========================
+REGISTER USER
+========================
+curl -X POST http://localhost:8000/auth/register \
+-H "Content-Type: application/json" \
+-d '{
+  "email": "user@example.com",
+  "username": "user1",
+  "password": "password123",
+  "role": "user"
+}'
+
+========================
+LOGIN (ADMIN)
+========================
+curl -X POST http://localhost:8000/auth/login \
+-H "Content-Type: application/json" \
+-d '{
+  "email": "admin@example.com",
+  "password": "password123"
+}'
+
+========================
+LOGIN (USER)
+========================
+curl -X POST http://localhost:8000/auth/login \
+-H "Content-Type: application/json" \
+-d '{
+  "email": "user@example.com",
+  "password": "password123"
+}'
+
+(Use the access_token returned below for protected routes)
+
+========================
+USER DASHBOARD
+========================
+curl http://localhost:8000/data/dashboard \
+-H "Authorization: Bearer <ACCESS_TOKEN>"
+
+========================
+ADMIN ROUTE (ADMIN TOKEN)
+========================
+curl http://localhost:8000/data/admin \
+-H "Authorization: Bearer <ADMIN_ACCESS_TOKEN>"
+
+========================
+ADMIN ROUTE (USER TOKEN - SHOULD FAIL)
+========================
+curl http://localhost:8000/data/admin \
+-H "Authorization: Bearer <USER_ACCESS_TOKEN>"
+
+========================
+REFRESH TOKEN
+========================
+curl -X POST http://localhost:8000/auth/refresh \
+-H "Content-Type: application/json" \
+-d '{
+  "refresh_token": "<REFRESH_TOKEN>"
+}'
+
+========================
+LOGOUT (REVOKE REFRESH)
+========================
+curl -X POST http://localhost:8000/auth/logout \
+-H "Content-Type: application/json" \
+-d '{
+  "refresh_token": "<REFRESH_TOKEN>"
+}'
